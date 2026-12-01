@@ -1,0 +1,10 @@
+# Applied by scripts/break.sh: blocks ALL ingress to backend pods -> frontend calls time out
+# (enforced by the VPC CNI network policy agent enabled in terraform).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: deny-all-ingress
+  namespace: backend
+spec:
+  podSelector: {}
+  policyTypes: [Ingress]
